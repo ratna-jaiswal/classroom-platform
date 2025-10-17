@@ -169,19 +169,22 @@ Use these test card numbers to simulate different payment scenarios:
 ## 🏗️ Project Structure
 
 ```
-classroom-platform/
-├── app/                  # Next.js app directory
-│   ├── dashboard/        # Dashboard pages
-│   ├── assignments/      # Assignment pages
-│   ├── attendance/       # Attendance pages
-│   └── ...               # Other feature pages
-├── components/           # React components
-│   ├── ui/               # UI components
-│   └── ...               # Other components
-├── lib/                  # Utility functions & shared logic
-├── public/               # Static assets
-├── styles/               # Global styles
-└── ...                   # Configuration files
++ classroom-platform/
++ ├── app/               # Next.js app directory
++ │   ├── api/           # API routes (e.g., /api/auth/login)
++ │   ├── dashboard/     # Dashboard pages
++ │   ├── assignments/   # Assignment pages
++ │   ├── attendance/    # Attendance pages
++ │   └── ...            # Other feature pages
++ ├── components/        # React components
++ │   ├── ui/            # UI components
++ │   └── ...            # Other components
++ ├── lib/               # Utility functions & shared logic
++ │   ├── models/        # Mongoose schemas/models
++ │   └── utils/         # Utility functions
++ ├── public/            # Static assets
++ ├── styles/            # Global styles
++ └── ...                # Configuration files
 ```
 
 ## 💻 Tech Stack
@@ -223,15 +226,31 @@ curl -X POST "http://localhost:3000/api/auth/register" \
   -d '{"name":"John Doe","email":"john@example.com","password":"SecurePass123","role":"student"}'
 
 # Login
-curl -X POST "http://localhost:3000/api/auth/login" \
-  -H "Content-Type: application/json" \
-  -d '{"email":"john@example.com","password":"SecurePass123"}'
+  curl -X POST "http://localhost:3000/api/auth/login" \
+   -H "Content-Type: application/json" \
+   -d '{"email":"john@example.com","password":"SecurePass123"}'
 
-# Get profile (requires authentication cookie)
-curl -X GET "http://localhost:3000/api/users/me" \
-  -H "Cookie: token=YOUR_JWT_TOKEN"
++ **Successful Response:**
++
++ This response also sets a secure, HTTP-only cookie in the user's browser for session management.
++
++ ```json
++ // Successful login response
++ {
++   "message": "Logged in successfully",
++   "user": {
++     "id": "60d0fe4f5311236168a109ca",
++     "name": "John Doe",
++     "email": "john@example.com",
++     "role": "student"
++   }
++ }
++ ```
+
+  # Get profile (requires authentication cookie)
+  curl -X GET "http://localhost:3000/api/users/me" \
+   -H "Cookie: token=YOUR_JWT_TOKEN"
 ```
-
 For detailed API documentation, see [docs/API.md](docs/API.md).
 
 ## �👥 Contributing
